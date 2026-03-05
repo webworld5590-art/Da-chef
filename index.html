@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Da CHEF - A Complete Family Restaurant in Patna City. Serving delicious Indian, Chinese, Tandoor, and Biryani since 2018.">
+    <title>Da CHEF - A Complete Family Restaurant | Patna City</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <h1>Da <span>CHEF</span></h1>
+                <p class="tagline">Est. 2018</p>
+            </div>
+            <div class="nav-toggle" id="nav-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#menu" class="nav-link">Menu</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#gallery" class="nav-link">Gallery</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+                <li><a href="#" class="nav-link book-btn" onclick="showBookingPopup()">Book Table</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-bg">
+            <div class="hero-overlay"></div>
+            <video autoplay muted loop class="hero-video">
+                <source src="https://cdn.pixabay.com/vimeo/328940142/food-26154.mp4" type="video/mp4">
+            </video>
+        </div>
+        <div class="hero-content">
+            <h1 class="hero-title animate-fade-up">Da <span>CHEF</span></h1>
+            <p class="hero-subtitle animate-fade-up">A Complete Family Restaurant</p>
+            <div class="hero-cuisines animate-fade-up">
+                <span class="cuisine-tag">Indian</span>
+                <span class="cuisine-tag">Chinese</span>
+                <span class="cuisine-tag">Tandoor</span>
+                <span class="cuisine-tag">Biryani</span>
+                <span class="cuisine-tag">Veg Delights</span>
+            </div>
+            <div class="hero-buttons animate-fade-up">
+                <button class="btn-primary glow" onclick="location.href='#menu'">Explore Menu</button>
+                <button class="btn-secondary" onclick="showBookingPopup()">Reserve Table</button>
+            </div>
+            <div class="scroll-indicator">
+                <i class="fas fa-chevron-down"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Dishes -->
+    <section class="featured-dishes">
+        <div class="container">
+            <h2 class="section-title">Our Specialities</h2>
+            <p class="section-subtitle">Crafted with passion, served with love</p>
+            <div class="dishes-grid">
+                <div class="dish-card">
+                    <div class="dish-image">
+                        <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400" alt="Chinese">
+                        <div class="dish-overlay">
+                            <span class="dish-price">From ₹60</span>
+                        </div>
+                    </div>
+                    <h3>Chinese Delights</h3>
+                    <p>Authentic Chinese cuisine with a twist</p>
+                </div>
+                <div class="dish-card">
+                    <div class="dish-image">
+                        <img src="https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?w=400" alt="Tandoor">
+                        <div class="dish-overlay">
+                            <span class="dish-price">From ₹180</span>
+                        </div>
+                    </div>
+                    <h3>Tandoor Specials</h3>
+                    <p>Smoky flavors from our clay oven</p>
+                </div>
+                <div class="dish-card">
+                    <div class="dish-image">
+                        <img src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=400" alt="Biryani">
+                        <div class="dish-overlay">
+                            <span class="dish-price">From ₹140</span>
+                        </div>
+                    </div>
+                    <h3>Royal Biryani</h3>
+                    <p>Aromatic rice with perfect spices</p>
+                </div>
+                <div class="dish-card">
+                    <div class="dish-image">
+                        <img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=400" alt="Indian">
+                        <div class="dish-overlay">
+                            <span class="dish-price">From ₹95</span>
+                        </div>
+                    </div>
+                    <h3>Indian Classics</h3>
+                    <p>Traditional recipes, authentic taste</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="menu-section">
+        <div class="container">
+            <h2 class="section-title">Our Menu</h2>
+            <p class="section-subtitle">Discover our delicious offerings</p>
+            
+            <div class="menu-tabs">
+                <button class="menu-tab active" onclick="showMenuCategory('chinese')">Chinese</button>
+                <button class="menu-tab" onclick="showMenuCategory('tandoor')">Tandoor</button>
+                <button class="menu-tab" onclick="showMenuCategory('starters')">Starters</button>
+                <button class="menu-tab" onclick="showMenuCategory('biryani')">Biryani</button>
+                <button class="menu-tab" onclick="showMenuCategory('main-course')">Main Course</button>
+                <button class="menu-tab" onclick="showMenuCategory('roti')">Roti</button>
+                <button class="menu-tab" onclick="showMenuCategory('rice')">Rice</button>
+            </div>
+
+            <div class="menu-content">
+                <!-- Chinese Menu -->
+                <div class="menu-category active" id="chinese">
+                    <h3 class="category-title">Chinese</h3>
+                    <div class="menu-items">
+                        <div class="menu-item">
+                            <div class="item-info">
+                                <h4>Veg Noodles</h4>
+                                <p>Stir-fried noodles with fresh vegetables</p>
+                            </div>
+                            <div class="item-price">
+                                <span>Half ₹60</span> | <span>Full ₹100</span>
+                            </div>
+                        </div>
+                        <div class="menu-item">
+                            <div class="item-info">
+                                <h4>Chicken Noodles</h4>
+                                <p>Delicious noodles with tender chicken</p>
+                            </div>
+                            <div class="item-price">
+                                <span>Half ₹100</span> | <span>Full ₹170</span>
+                            </div>
+                        </div>
+                        <div class="menu-item">
+                            <div class="item-info">
+                                <h4>Chicken Fried Rice</h4>
+                                <p>Wok-fried rice with chicken and vegetables</p>
+                            </div>
+                            <div class="item-price">
+                                <span>Half ₹100</span> | <span>Full ₹180</span>
+                            </div>
+                        </div>
+                        <div class="menu-item">
+                            <div class="item-info">
+                                <h4>Manchurian <span class="item-qty">(8 pcs)</span></h4>
+                                <p>Crispy vegetable balls in tangy sauce</p>
+                            </div>
+                            <div class="item-price">
+                                <span>Half ₹70</span> | <span>Full ₹130</span>
+                            </div>
+                        </div>
+                        <div class="menu-item">
+                            <div class="item-info">
+                                <h4>Baby Corn Chilli</h4>
+                                <p>Crispy baby corn in spicy sauce</p>
+                            </div>
+                            <div class="item-price">
+                                <span>Half ₹100</span> | <span>Full ₹180</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tandoor Menu -->
+                <div class="menu-category" id="tandoor">
+                    <h3 class="category-title">Tandoor</h3>
+                    <div class="menu-items">
+                        <div class="menu-item">
+                            <div class="item-info">
+                                <h4>Chicken Tandoor</h4>
+                                <p>Marinated chicken roasted in clay oven</p>
+                            </div>
+                            <div class="item-price">
+                                <span>Half ₹210</span> | <span>Full ₹400</span>
+                            </div>
+                        </div>
+                        <div class="menu-item">
+                            <div class="item-info">
+                                <h4>Chicken Leg Kebab <span class="item-qty">(2 pcs)</span></h4>
+                                <p>Juicy chicken legs with special spices</p>
+                            </div>
+                            <div class="item-price">₹200</div>
+                        </div>
+                        <div class="menu-item">
+                            <div class="item-info">
+                                <h4>Chicken Tikka Kebab <span class="item-qty">(8 pcs)</span></h4>
+                                <p>Boneless chicken chunks marinated in spices</p>
+                            </div>
+                            <div class="item-price">₹180</div>
+                        </div>
+                        <div class="menu-item">
+                            <div class="item-info">
+                                <h4>Chicken Seekh Kebab <span class="item-qty">(8 pcs)</span></h4>
+                                <p>Minced chicken kebabs on skewers</p>
+                            </div>
+                            <div class="item-price">₹180</div>
+                        </div>
+                        <div class="menu-item">
+                            <div class="item-info">
+                                <h4>Chicken Reshmi Kebab <span class="item-qty">(8 pcs)</span></h4>
+                                <p>Silky smooth chicken kebabs</p>
+                            </div>
+                            <div class="item-price">₹200</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Starters Menu -->
+                <div class="menu-category" id="starters">
+                    <h3 class="category-title">Starters</h3>
+                    <div class="menu-items">
+                        <div class="menu-item">
+                            <div class="item-info">
+                                <h4>Chicken Pakora <span class="item-qty">(8 pcs)</span></h4>
+                                <p>Crispy fried chicken fritters</p>
+                            </div>
+                            <div class="item-price">₹180</div>
+                        </div>
+                        <div class="menu-item">
+                            <div class="item-info">
+                                <h4>Paneer Pakora <span class="item-qty">(8 pcs)</span></h4>
+                                <p>Golden fried cottage cheese fritters</p>
+                            </div>
+                            <div class="item-price">₹160</div>
+                        </div>
+                        <div class="menu-item">
+                            <div class="item-info">
+                                <h4>Chicken Lollipop <span class="item-qty">(6 pcs)</span></h4>
+                                <p>Frenched chicken wings in spicy batter</p>
+                            </div>
+                            <div class="item-price">₹200</div>
+                        </div>
+                        <div class="menu-item">
+                            <div class="item-info">
+                                <h4>Veg Pakora <span class="item-qty">(8 pcs)</span></h4>
+                                <p>Mixed vegetable fritters</p>
+                            </div>
+                            <div class="item-price">₹120</div>
+                        </div>
+                        <div class="menu-item">
+                            <div class="item-info">
+                                <h4>Honey Chilli Potatoes</h4>
+                                <p>Crispy potatoes in sweet and spicy sauce</p>
+                            </div>
+                            <div class="item-price">₹140</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Biryani Menu -->
+                <div class="menu-category" id="biryani">
+                    <h3 class="category-title">Biryani</h3>
+                    <div class="menu-items">
+                        <div class="menu-item">
+                            <div class="item-info">
+                                <h4>Chicken Biryani / Paneer Biryani</h4>
+                                <p>Aromatic rice with chicken or paneer</p>
+                            </div>
+                            <div class="item-price">₹155</div>
+                        </div>
+                        <div class="menu-item">
+                            <div class="item-info">
+                                <h4>Chicken Leg Biryani</h4>
+                                <p>Special biryani with chicken leg piece</p>
+                            </div>
+                            <div class="item-price">₹175</div>
+                        </div>
+                        <div class="menu-item">
+                            <div class="item-info">
+                                <h4>Chicken Special Biryani</h4>
+                                <p>Premium biryani with extra chicken</p>
+                            </div>
+                            <div class="item-price">₹200</div>
+                        </div>
+                        <div class="menu-item">
+                            <div class="item-info">
+                                <h4>Mutton Biryani</h4>
+                                <p>Tender mutton cooked with basmati rice</p>
+                            </div>
+                            <div class="item-price">₹180</div>
+                        </div>
+                        <div class="menu-item">
+                            <div class="item-info">
+                                <h4>Egg Biryani</h4>
+                                <p>Flavorful rice with boiled eggs</p>
+                            </div>
+                            <div class="item-price">₹150</div>
+                        </div>
+                        <div class="menu-item">
+                            <div class="item-info">
+                                <h4>Veg Biryani</h4>
+                                <p>Mixed vegetables with aromatic rice</p>
+                            </div>
+                            <div class="item-price">₹140</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main Course -->
+                <div class="menu-category" id="main-course">
+                    <h3 class="category-title">Main Course</h3>
+                    <div class="menu-submenu">
+                        <h4 class="submenu-title">Chicken Main Course</h4>
+                        <div class="menu-items">
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <h4>Chicken Korma <span class="item-qty">(2 pcs)</span></h4>
+                                    <p>Creamy chicken curry with mild spices</p>
+                                </div>
+                                <div class="item-price">₹170</div>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <h4>Chicken Kadhai <span class="item-qty">(2 pcs)</span></h4>
+                                    <p>Chicken cooked with bell peppers</p>
+                                </div>
+                                <div class="item-price">₹170</div>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <h4>Chicken Masala <span class="item-qty">(2 pcs)</span></h4>
+                                    <p>Spicy chicken in rich gravy</p>
+                                </div>
+                                <div class="item-price">₹170</div>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <h4>Chicken Special Masala <span class="item-qty">(2 pcs)</span></h4>
+                                    <p>Chef's special chicken preparation</p>
+                                </div>
+                                <div class="item-price">₹190</div>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <h4>Chicken Butter Masala <span class="item-qty">(2 pcs)</span></h4>
+                                    <p>Creamy tomato-based chicken curry</p>
+                                </div>
+                                <div class="item-price">₹170</div>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <h4>Chicken Do Pyaza <span class="item-qty">(2 pcs)</span></h4>
+                                    <p>Chicken with double onions</p>
+                                </div>
+                                <div class="item-price">₹170 / ₹200</div>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <h4>Chicken Chilli</h4>
+                                    <p>Indo-Chinese style spicy chicken</p>
+                                </div>
+                                <div class="item-price">₹110 / ₹200</div>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <h4>Chicken Manchurian</h4>
+                                    <p>Chicken in tangy Manchurian sauce</p>
+                                </div>
+                                <div class="item-price">₹110</div>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <h4>Chicken Dahati <span class="item-qty">(4 pcs)</span></h4>
+                                    <p>Village-style chicken curry</p>
+                                </div>
+                                <div class="item-price">₹300</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-submenu">
+                        <h4 class="submenu-title">Veg Main Course</h4>
+                        <div class="menu-items">
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <h4>Paneer Butter Masala</h4>
+                                    <p>Cottage cheese in creamy tomato gravy</p>
+                                </div>
+                                <div class="item-price">
+                                    <span>Half ₹95</span> | <span>Full ₹180</span>
+                                </div>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <h4>Mushroom Butter Masala</h4>
+                                    <p>Mushrooms in rich butter gravy</p>
+                                </div>
+                                <div class="item-price">
+                                    <span>Half ₹95</span> | <span>Full ₹180</span>
+                                </div>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <h4>Paneer Kadhai</h4>
+                                    <p>Paneer with bell peppers and onions</p>
+                                </div>
+                                <div class="item-price">
+                                    <span>Half ₹95</span> | <span>Full ₹180</span>
+                                </div>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <h4>Paneer Do Pyaza</h4>
+                                    <p>Paneer with double onions</p>
+                                </div>
+                                <div class="item-price">
+                                    <span>Half ₹95</span> | <span>Full ₹180</span>
+                                </div>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <h4>Matter Paneer (Special)</h4>
+                                    <p>Green peas and paneer curry</p>
+                                </div>
+                                <div class="item-price">
+                                    <span>Half ₹95</span> | <span>Full ₹180</span>
+                                </div>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <h4>Mushroom Chilli</h4>
+                                    <p>Spicy Indo-Chinese mushroom</p>
+                                </div>
+                                <div class="item-price">
+                                    <span>Half ₹95</span> | <span>Full ₹180</span>
+                                </div>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <h4>Paneer Chilli</h4>
+                                    <p>Cottage cheese in spicy sauce</p>
+                                </div>
+                                <div class="item-price">
+                                    <span>Half ₹95</span> | <span>Full ₹180</span>
+                                </div>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <h4>Dal Fry</h4>
+                                    <p>Tempered yellow lentils</p>
+                                </div>
+                                <div class="item-price">₹140</div>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <h4>Dal Makhani</h4>
+                                    <p>Creamy black lentils</p>
+                                </div>
+                                <div class="item-price">₹160</div>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <h4>Mix Veg</h4>
+                                    <p>Assorted vegetables in gravy</p>
+                                </div>
+                                <div class="item-price">
+                                    <span>Half ₹95</span> | <span>Full ₹170</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Roti Menu -->
+                <div class="menu-category" id="roti">
+                    <h3 class="category-title">Roti</h3>
+                    <div class="menu-items">
+                        <div class="menu-item">
+                            <div class="item-info">
+                                <h4>Butter Naan</h4>
+                                <p>Soft naan brushed with butter</p>
+                            </div>
+                            <div class="item-price">₹30</div>
+                        </div>
+                        <div class="menu-item">
+                            <div class="item-info">
+                                <h4>Plain Naan</h4>
+                                <p>Traditional tandoor bread</p>
+                            </div>
+                            <div class="item-price">₹25</div>
+                        </div>
+                        <div class="menu-item">
+                            <div class="item-info">
+                                <h4>Lachha Paratha</h4>
+                                <p>Layered whole wheat bread</p>
+                            </div>
+                            <div class="item-price">₹35</div>
+                        </div>
+                        <div class="menu-item">
+                            <div class="item-info">
+                                <h4>Tandoori Roti</h4>
+                                <p>Whole wheat bread from tandoor</p>
+                            </div>
+                            <div class="item-price">₹15</div>
+                        </div>
+                        <div class="menu-item">
+                            <div class="item-info">
+                                <h4>Tandoori Butter Roti</h4>
+                                <p>Tandoori roti with butter</p>
+                            </div>
+                            <div class="item-price">₹20</div>
+                        </div>
+                        <div class="menu-item">
+                            <div class="item-info">
+                                <h4>Paneer Stuffed Naan</h4>
+                                <p>Naan stuffed with spiced paneer</p>
+                            </div>
+                            <div class="item-price">₹80</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Rice Menu -->
+                <div class="menu-category" id="rice">
+                    <h3 class="category-title">Rice</h3>
+                    <div class="menu-items">
+                        <div class="menu-item">
+                            <div class="item-info">
+                                <h4>Veg Pulav</h4>
+                                <p>Fragrant rice with vegetables</p>
+                            </div>
+                            <div class="item-price">₹160</div>
+                        </div>
+                        <div class="menu-item">
+                            <div class="item-info">
+                                <h4>Veg Fry Rice</h4>
+                                <p>Stir-fried rice with vegetables</p>
+                            </div>
+                            <div class="item-price">₹110</div>
+                        </div>
+                        <div class="menu-item">
+                            <div class="item-info">
+                                <h4>Special Veg Fry Rice</h4>
+                                <p>Premium fried rice with extra vegetables</p>
+                            </div>
+                            <div class="item-price">₹140</div>
+                        </div>
+                        <div class="menu-item">
+                            <div class="item-info">
+                                <h4>Zeera Rice</h4>
+                                <p>Cumin flavored rice</p>
+                            </div>
+                            <div class="item-price">₹110</div>
+                        </div>
+                        <div class="menu-item">
+                            <div class="item-info">
+                                <h4>Paneer Veg Fry Rice</h4>
+                                <p>Fried rice with paneer and vegetables</p>
+                            </div>
+                            <div class="item-price">₹160</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2 class="section-title">Our Story</h2>
+                    <div class="about-story">
+                        <p>Welcome to <strong>Da CHEF</strong> – where culinary excellence meets family tradition. Since our establishment in <span class="highlight">2018</span>, we have been serving the heart of Patna City with authentic flavors and warm hospitality.</p>
+                        
+                        <p>Our journey began with a simple vision: to create a dining destination where families could gather, celebrate, and create lasting memories over exceptional food. Today, Da CHEF has become a beloved landmark in Patna City, known for our diverse menu that brings together the best of Indian, Chinese, Tandoor, and Biryani cuisines.</p>
+                        
+                        <p>What sets us apart is our commitment to quality. Every dish is prepared with <strong>fresh ingredients</strong>, authentic spices, and traditional cooking methods passed down through generations. Our chefs pour their passion into every plate, ensuring that each bite is a celebration of flavor.</p>
+                        
+                        <p>At Da CHEF, we believe that great food should be accessible to everyone. That's why we maintain <strong>affordable prices</strong> without compromising on quality or portion sizes. Our comfortable dining environment is designed to make every guest feel at home, whether you're here for a quick lunch, a family dinner, or a special celebration.</p>
+                    </div>
+                    
+                    <div class="about-highlights">
+                        <div class="highlight-item">
+                            <i class="fas fa-leaf"></i>
+                            <h4>Fresh Ingredients</h4>
+                            <p>Only the finest, locally sourced ingredients</p>
+                        </div>
+                        <div class="highlight-item">
+                            <i class="fas fa-utensils"></i>
+                            <h4>Authentic Taste</h4>
+                            <p>Traditional recipes with modern presentation</p>
+                        </div>
+                        <div class="highlight-item">
+                            <i class="fas fa-heart"></i>
+                            <h4>Family Experience</h4>
+                            <p>Warm ambiance perfect for all occasions</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="about-images">
+                    <div class="about-image-grid">
+                        <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=400" alt="Restaurant Interior">
+                        <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=400" alt="Fine Dining">
+                        <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=400" alt="Chef Cooking">
+                        <img src="https://images.unsplash.com/photo-1564759298141-cef86f51d4d4?w=400" alt="Family Dining">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="gallery-section">
+        <div class="container">
+            <h2 class="section-title">Food Gallery</h2>
+            <p class="section-subtitle">A visual feast of our culinary creations</p>
+            
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=400" alt="Chicken Biryani">
+                    <div class="gallery-overlay">
+                        <h4>Chicken Biryani</h4>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=400" alt="Chinese Noodles">
+                    <div class="gallery-overlay">
+                        <h4>Chinese Noodles</h4>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1625398407796-82650a8c135f?w=400" alt="Tandoori Chicken">
+                    <div class="gallery-overlay">
+                        <h4>Tandoori Chicken</h4>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=400" alt="Paneer Butter Masala">
+                    <div class="gallery-overlay">
+                        <h4>Paneer Butter Masala</h4>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1596797038530-2c107229654b?w=400" alt="Chicken Kebab">
+                    <div class="gallery-overlay">
+                        <h4>Chicken Kebab</h4>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1633945274405-b6c8069047b0?w=400" alt="Fried Rice">
+                    <div class="gallery-overlay">
+                        <h4>Fried Rice</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section class="reviews-section">
+        <div class="container">
+            <h2 class="section-title">Customer Reviews</h2>
+            <p class="section-subtitle">What our customers say about us</p>
+            
+            <div class="reviews-slider">
+                <div class="review-card">
+                    <div class="review-stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="review-text">"Best family restaurant in Patna City! The biryani is absolutely delicious and the service is excellent. Perfect place for family gatherings."</p>
+                    <div class="reviewer">
+                        <h4>Rajesh Kumar</h4>
+                        <span>Regular Customer</span>
+                    </div>
+                </div>
+                
+                <div class="review-card">
+                    <div class="review-stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="review-text">"Amazing food quality and affordable prices. The tandoori items are mouth-watering. Da CHEF never disappoints!"</p>
+                    <div class="reviewer">
+                        <h4>Priya Sharma</h4>
+                        <span>Food Enthusiast</span>
+                    </div>
+                </div>
+                
+                <div class="review-card">
+                    <div class="review-stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="review-text">"Great ambiance and delicious food. The Chinese dishes are authentic and the staff is very courteous. Highly recommended!"</p>
+                    <div class="reviewer">
+                        <h4>Amit Singh</h4>
+                        <span>Food Blogger</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <h2 class="section-title">Get In Touch</h2>
+            <p class="section-subtitle">We'd love to hear from you</p>
+            
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="info-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h4>Location</h4>
+                            <p>Backside of Mazar, Paschim Darwaza,<br>Patna City, Bihar</p>
+                        </div>
+                    </div>
+                    
+                    <div class="info-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h4>Phone</h4>
+                            <p><a href="tel:9835493782">9835493782</a></p>
+                        </div>
+                    </div>
+                    
+                    <div class="info-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h4>Email</h4>
+                            <p><a href="mailto:webworld5590@gmail.com">webworld5590@gmail.com</a></p>
+                        </div>
+                    </div>
+                    
+                    <div class="info-item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <h4>Opening Hours</h4>
+                            <p>Every Day: 12 PM – 12 AM</p>
+                        </div>
+                    </div>
+                    
+                    <button class="btn-primary glow" onclick="showBookingPopup()">
+                        <i class="fas fa-calendar-alt"></i> Reserve Your Table
+                    </button>
+                </div>
+                
+                <div class="contact-form">
+                    <h3>Send us a Message</h3>
+                    <form id="contact-form">
+                        <div class="form-group">
+                            <input type="text" placeholder="Your Name" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" placeholder="Your Email" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="tel" placeholder="Your Phone">
+                        </div>
+                        <div class="form-group">
+                            <textarea placeholder="Your Message" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="btn-submit">Send Message</button>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Map -->
+            <div class="map-container">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3598.270578046731!2d85.20147481501!3d25.595722983717!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjXCsDM1JzQ0LjYiTiA4NcKwMTInMDUuMyJF!5e0!3m2!1sen!2sin!4v1635959512000!5m2!1sen!2sin"
+                    width="100%" 
+                    height="400" 
+                    style="border:0;" 
+                    allowfullscreen="" 
+                    loading="lazy">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>Da <span>CHEF</span></h3>
+                    <p>A Complete Family Restaurant</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#menu">Menu</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#gallery">Gallery</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-info">
+                    <h4>Contact Info</h4>
+                    <p><i class="fas fa-map-marker-alt"></i> Paschim Darwaza, Patna City</p>
+                    <p><i class="fas fa-phone"></i> 9835493782</p>
+                    <p><i class="fas fa-envelope"></i> webworld5590@gmail.com</p>
+                    <p><i class="fas fa-clock"></i> 12 PM – 12 AM</p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 Da CHEF. All rights reserved. | Established 2018</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Booking Popup -->
+    <div class="booking-popup" id="bookingPopup">
+        <div class="popup-content">
+            <span class="popup-close" onclick="closeBookingPopup()">&times;</span>
+            <h3>Reserve Your Table</h3>
+            <p>To book a table, please contact us:</p>
+            <div class="popup-contact">
+                <a href="tel:9835493782" class="popup-btn">
+                    <i class="fas fa-phone"></i> Call Us: 9835493782
+                </a>
+                <a href="mailto:webworld5590@gmail.com" class="popup-btn">
+                    <i class="fas fa-envelope"></i> Email: webworld5590@gmail.com
+                </a>
+            </div>
+            <p class="popup-note">We will confirm your reservation shortly.</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
